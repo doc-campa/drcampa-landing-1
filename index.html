@@ -5459,29 +5459,9 @@ document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="https://calendario.domenicocampa.net/l/"]');
   if (!a || !window.GemaCalendar || typeof window.GemaCalendar.openLanding !== 'function') return;
   e.preventDefault();
-  try { window.GemaCalendar.openLanding({ url: a.href }); gemaFit(); }
+  try { window.GemaCalendar.openLanding({ url: a.href }); }
   catch (err) { window.open(a.href, '_blank', 'noopener'); }
 });
-</script>
-<script>
-/* Desktop: il calendario (circa 1000x1000) viene rimpicciolito in proporzione per stare tutto nello schermo, senza scroll interno. Su telefono resta a tutto schermo. */
-function gemaFit(){
-  var d = document.querySelector('dialog[data-gema-landing][open]'); if (!d) return;
-  var f = d.querySelector('iframe'); if (!f) return;
-  var W = 1000, H = 1000;
-  if (window.innerWidth < 768) {
-    ['width','height','transform','transform-origin'].forEach(function(p){ f.style.removeProperty(p); });
-    d.style.removeProperty('width'); d.style.removeProperty('height'); return;
-  }
-  var s = Math.min(1, (window.innerHeight - 48) / H, (window.innerWidth - 48) / W);
-  d.style.setProperty('width', Math.floor(W * s) + 'px', 'important');
-  d.style.setProperty('height', Math.floor(H * s) + 'px', 'important');
-  f.style.setProperty('width', W + 'px', 'important');
-  f.style.setProperty('height', H + 'px', 'important');
-  f.style.setProperty('transform', 'scale(' + s + ')', 'important');
-  f.style.setProperty('transform-origin', '0 0', 'important');
-}
-window.addEventListener('resize', gemaFit);
 </script>
 </body>
 </html>
