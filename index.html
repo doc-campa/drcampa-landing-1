@@ -5459,7 +5459,18 @@ document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="https://calendario.domenicocampa.net/l/"]');
   if (!a || !window.GemaCalendar || typeof window.GemaCalendar.openLanding !== 'function') return;
   e.preventDefault();
-  try { window.GemaCalendar.openLanding({ url: a.href }); }
+  try {
+    window.GemaCalendar.openLanding({ url: a.href });
+    /* Mostra la pagina originale del calendario (con colonna blu), non la versione compatta "embed".
+       Il pagamento dell'acconto si apre comunque in una nuova finestra, quindi funziona anche qui. */
+    var d = document.querySelector('dialog[data-gema-landing][open]');
+    var f = d && d.querySelector('iframe');
+    if (f) {
+      f.src = a.href;
+      d.style.setProperty('width', 'min(1200px, calc(100vw - 48px))', 'important');
+      d.style.setProperty('height', 'calc(100dvh - 48px)', 'important');
+    }
+  }
   catch (err) { window.open(a.href, '_blank', 'noopener'); }
 });
 </script>
