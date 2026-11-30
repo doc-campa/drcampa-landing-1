@@ -5450,5 +5450,18 @@ init();
   document.addEventListener('wa-send', function(){ track('whatsapp_send', {}); fb('Contact', {}); });
 })();
 </script>
+
+<!-- Calendario GEMA: i link a calendario.domenicocampa.net/l/... si aprono in finestra sopra la landing -->
+<script src="https://calendario.domenicocampa.net/gema-calendar.js" defer></script>
+<script>
+document.addEventListener('click', function(e){
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest && e.target.closest('a[href^="https://calendario.domenicocampa.net/l/"]');
+  if (!a || !window.GemaCalendar || typeof window.GemaCalendar.openLanding !== 'function') return;
+  e.preventDefault();
+  try { window.GemaCalendar.openLanding({ url: a.href }); }
+  catch (err) { window.open(a.href, '_blank', 'noopener'); }
+});
+</script>
 </body>
 </html>
