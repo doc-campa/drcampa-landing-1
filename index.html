@@ -5469,10 +5469,28 @@ document.addEventListener('click', function(e){
       f.src = a.href;
       d.style.setProperty('width', 'min(1200px, calc(100vw - 48px))', 'important');
       d.style.setProperty('height', 'calc(100dvh - 48px)', 'important');
+      gemaFit();
     }
   }
   catch (err) { window.open(a.href, '_blank', 'noopener'); }
 });
+</script>
+<script>
+/* Desktop: il calendario originale (circa 1200x1060) viene ridotto in proporzione per stare tutto nello schermo, senza scroll interno. Layout invariato. Su telefono resta com'e'. */
+function gemaFit(){
+  var d = document.querySelector('dialog[data-gema-landing][open]'); if (!d) return;
+  var f = d.querySelector('iframe'); if (!f) return;
+  if (window.innerWidth < 768) return;
+  var W = 1200, H = 1060;
+  var s = Math.min(1, (window.innerHeight - 48) / H, (window.innerWidth - 48) / W);
+  d.style.setProperty('width', Math.floor(W * s) + 'px', 'important');
+  d.style.setProperty('height', Math.floor(H * s) + 'px', 'important');
+  f.style.setProperty('width', W + 'px', 'important');
+  f.style.setProperty('height', H + 'px', 'important');
+  f.style.setProperty('transform', 'scale(' + s + ')', 'important');
+  f.style.setProperty('transform-origin', '0 0', 'important');
+}
+window.addEventListener('resize', gemaFit);
 </script>
 </body>
 </html>
