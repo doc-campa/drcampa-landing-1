@@ -597,7 +597,7 @@
           "featured": "",
           "free": false,
           "cta_label": "Prenota dal vivo",
-          "cta_href": "<script src=\"https://calendario.domenicocampa.net/gema-calendar.js\" defer></script> <button type=\"button\" data-gema-calendar=\"https://calendario.domenicocampa.net/l/22861ac5-dbf0-42cb-9e3c-2aa85393772f\">Prenota</button>",
+          "cta_href": "https://calendario.domenicocampa.net/l/22861ac5-dbf0-42cb-9e3c-2aa85393772f",
           "cta2_label": "Prenota videoconsulenza",
           "cta2_href": "https://calendly.com/segreteriacampa/video-consulenza",
           "scarcity": "",
